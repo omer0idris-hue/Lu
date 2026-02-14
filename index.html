@@ -1,0 +1,394 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Bahrii · Valentine 2026</title>  
+    <meta name="apple-mobile-web-app-capable" content="yes">  
+    <meta name="apple-mobile-web-app-title" content="Bahrii Valentine">  
+    <style>  
+        * {  
+            margin: 0;  
+            padding: 0;  
+            box-sizing: border-box;  
+        }  
+  
+        body {  
+            background: linear-gradient(145deg, #1a1a2e 0%, #16213e 50%, #1a1a2e 100%);  
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;  
+            color: #fff;  
+            line-height: 1.6;  
+            padding: 20px;  
+        }  
+  
+        .container {  
+            max-width: 800px;  
+            margin: 0 auto;  
+            background: rgba(255, 255, 255, 0.05);  
+            backdrop-filter: blur(10px);  
+            border-radius: 48px;  
+            padding: 40px 30px;  
+            box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.6);  
+            border: 1px solid rgba(255, 182, 193, 0.2);  
+            position: relative;  
+            z-index: 10;  
+        }  
+  
+        .valentine-badge {  
+            text-align: center;  
+            margin-bottom: 20px;  
+        }  
+  
+        .valentine-badge span {  
+            background: rgba(255, 182, 193, 0.2);  
+            padding: 8px 24px;  
+            border-radius: 100px;  
+            font-size: 18px;  
+            letter-spacing: 4px;  
+            text-transform: uppercase;  
+            color: #ffb6c1;  
+            border: 1px solid #ffb6c1;  
+            backdrop-filter: blur(4px);  
+        }  
+  
+        .counter-section {  
+            text-align: center;  
+            margin: 40px 0 20px 0;  
+            padding: 25px;  
+            background: rgba(255, 192, 203, 0.1);  
+            border-radius: 100px;  
+            border: 1px dashed #ffb6c1;  
+        }  
+  
+        .days-label {  
+            font-size: 18px;  
+            letter-spacing: 4px;  
+            text-transform: uppercase;  
+            color: #ffb6c1;  
+        }  
+  
+        #dayCounter {  
+            font-size: 72px;  
+            font-weight: 800;  
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #ffb6c1);  
+            -webkit-background-clip: text;  
+            -webkit-text-fill-color: transparent;  
+            line-height: 1.2;  
+            margin: 10px 0;  
+            text-shadow: 0 0 30px rgba(255, 150, 150, 0.5);  
+        }  
+  
+        .message {  
+            font-size: 20px;  
+            margin: 40px 0;  
+            padding: 30px;  
+            background: rgba(255, 255, 255, 0.03);  
+            border-radius: 32px;  
+            border-left: 4px solid #ff9a9e;  
+        }  
+  
+        .message p {  
+            margin-bottom: 20px;  
+        }  
+  
+        .arabic-message {  
+            font-family: 'Arial', sans-serif;  
+            direction: rtl;  
+            text-align: center;  
+            font-size: 28px;  
+            line-height: 1.8;  
+            color: #ffb6c1;  
+            margin: 30px 0;  
+            padding: 25px;  
+            background: rgba(255, 255, 255, 0.05);  
+            border-radius: 32px;  
+            border: 2px solid #ff9a9e;  
+            display: none;  
+        }  
+  
+        .arabic-message.show {  
+            display: block;  
+            animation: fadeIn 1s;  
+        }  
+  
+        .question-container {  
+            text-align: center;  
+            margin: 20px 0 20px;  
+        }  
+  
+        .question {  
+            font-size: 42px;  
+            font-weight: 700;  
+            margin-bottom: 30px;  
+            background: linear-gradient(45deg, #fff, #ffb6c1);  
+            -webkit-background-clip: text;  
+            -webkit-text-fill-color: transparent;  
+            text-shadow: 0 0 20px rgba(255, 182, 193, 0.5);  
+        }  
+  
+        .button-container {  
+            display: flex;  
+            justify-content: center;  
+            gap: 30px;  
+            margin: 20px 0 30px;  
+            flex-wrap: wrap;  
+        }  
+  
+        .valentine-btn {  
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);  
+            border: none;  
+            padding: 20px 50px;  
+            border-radius: 60px;  
+            font-size: 32px;  
+            font-weight: 700;  
+            color: #1a1a2e;  
+            cursor: pointer;  
+            transition: 0.4s;  
+            box-shadow: 0 10px 30px rgba(255, 120, 150, 0.4);  
+            display: flex;  
+            align-items: center;  
+            gap: 12px;  
+            border: 2px solid rgba(255, 255, 255, 0.5);  
+        }  
+  
+        .valentine-btn:hover {  
+            transform: scale(1.08);  
+            box-shadow: 0 20px 40px rgba(255, 120, 150, 0.7);  
+            border-color: white;  
+        }  
+  
+        .response-message {  
+            margin-top: 40px;  
+            padding: 40px 35px;  
+            background: rgba(255, 192, 203, 0.15);  
+            border-radius: 32px;  
+            border: 2px solid #ffb6c1;  
+            display: none;  
+            animation: fadeIn 1s;  
+            text-align: center;  
+        }  
+  
+        .response-message.show {  
+            display: block;  
+        }  
+  
+        .response-message h2 {  
+            font-size: 36px;  
+            margin-bottom: 25px;  
+            color: #ffb6c1;  
+        }  
+  
+        .response-message p {  
+            font-size: 24px;  
+            margin-bottom: 20px;  
+        }  
+  
+        .heart-shower {  
+            font-size: 48px;  
+            margin: 20px 0;  
+            animation: pulse 2s infinite;  
+        }  
+  
+        .signature {  
+            text-align: right;  
+            margin-top: 40px;  
+            font-size: 28px;  
+            font-style: italic;  
+            color: #ffb6c1;  
+            border-top: 1px solid rgba(255, 182, 193, 0.3);  
+            padding-top: 30px;  
+        }  
+  
+        .green-heart {  
+            color: #2ecc71;  
+            font-size: 32px;  
+            display: inline-block;  
+            animation: pulse 2s infinite;  
+        }  
+  
+        .date {  
+            text-align: center;  
+            color: rgba(255, 255, 255, 0.6);  
+            margin-top: 20px;  
+            font-size: 16px;  
+        }  
+  
+        @keyframes fadeIn {  
+            from { opacity: 0; transform: translateY(20px); }  
+            to { opacity: 1; transform: translateY(0); }  
+        }  
+  
+        @keyframes pulse {  
+            0%, 100% { transform: scale(1); }  
+            50% { transform: scale(1.2); }  
+        }  
+  
+        @media (max-width: 600px) {  
+            .container { padding: 25px 20px; }  
+            #dayCounter { font-size: 52px; }  
+            .question { font-size: 32px; }  
+            .valentine-btn { font-size: 28px; padding: 15px 30px; }  
+        }  
+    </style>  
+</head>  
+<body>  
+    <div class="container">  
+        <!-- Valentine's Badge -->  
+        <div class="valentine-badge">  
+            <span>❤️ FEBRUARY 14 · 2026 ❤️</span>  
+        </div>  
+  
+        <!-- العد التنازلي (225) -->  
+        <div class="counter-section">  
+            <span class="days-label">━━─ since day one ─━━</span>  
+            <div id="dayCounter">225</div>  
+            <span class="days-label">days of choosing you ♡</span>  
+        </div>  
+  
+        <!-- الرسالة الأولى (تظهر قبل الاختيار) -->  
+        <div class="message">  
+            <p style="font-size: 24px; margin-bottom: 25px;">My Bahrii,</p>  
+              
+            <p>Being with you feels like peace and excitement at the same time.</p>  
+            <p>You're the calm in my chaos and the spark in my quiet days.</p>  
+              
+            <p>I don't just like you for how you look.<br>  
+            I love the way you think.<br>  
+            The way you laugh.<br>  
+            The way you make everything around you feel lighter.</p>  
+              
+            <p>No matter how busy life gets,<br>  
+            you're always the best part of my day.</p>  
+              
+            <p>225 days ago I got lucky.<br>  
+            Today I'm still choosing you.<br>  
+            Tomorrow I'll choose you again.</p>  
+              
+            <p style="font-size: 22px; font-style: italic;">And if I had to go back and do it all over?</p>  
+              
+            <p style="font-size: 26px; font-weight: 600; color: #ffb6c1;">I'd find you faster.<br>  
+            Just so I could love you longer.</p>  
+        </div>  
+  
+        <!-- السؤال -->  
+        <div class="question-container">  
+            <div class="question">  
+                Will you be my Valentine?  
+            </div>  
+            <div style="font-size: 24px; margin-bottom: 20px; color: #ffb6c1;">  
+                ── ✿ ──  
+            </div>  
+        </div>  
+  
+        <!-- أزرار الاختيار -->  
+        <div class="button-container">  
+            <button id="yesBtn" class="valentine-btn">  
+                <span>💘</span> YES  
+            </button>  
+            <button id="yeahBtn" class="valentine-btn">  
+                <span>💝</span> YEAH  
+            </button>  
+        </div>  
+  
+        <!-- رسالتك العربية (تظهر بعد الاختيار) -->  
+        <div id="arabicMessage" class="arabic-message">  
+            شطورة يروح بابا بحبك شديد انا<br>  
+            ربنا م يحرمني منك ويحفظ لي<br>  
+            ي اجمل زوجه ف العالم  
+        </div>  
+  
+        <!-- RESPONSE MESSAGE (يظهر بعد الاختيار) -->  
+        <div id="responseMessage" class="response-message">  
+            <h2>she said yes! 💌</h2>  
+            <div class="heart-shower">  
+                ❤️ ❤️ ❤️  
+            </div>  
+              
+            <p style="font-size: 28px; color: #fff; font-weight: 600;">You just made this my best Valentine's Day ever.</p>  
+            <p style="font-size: 22px;">Thank you for saying yes.</p>  
+            <p style="font-size: 22px;">Thank you for 225 days.</p>  
+            <p style="font-size: 22px;">Thank you for being you.</p>  
+            <p style="font-size: 26px; font-weight: 600; color: #ffb6c1; margin: 30px 0 15px;">  
+                Happy Valentine's Day, my Bahrii.  
+            </p>  
+            <div class="heart-shower">  
+                💕 💕 💕  
+            </div>  
+        </div>  
+  
+        <!-- التوقيع - بدون Omer, مع راجلك بنبينوووو وقلب أخضر -->  
+        <div class="signature">  
+            راجلك بنبينوووو <span class="green-heart">💚</span>  
+        </div>  
+          
+        <!-- التاريخ -->  
+        <div class="date">  
+            Valentine's Day · 02.14.2026  
+        </div>  
+    </div>  
+  
+    <script>  
+        // FLOATING HEARTS EFFECT  
+        function createHeart() {  
+            const heart = document.createElement('div');  
+            heart.innerHTML = ['❤️', '💕', '💖', '💗', '💘', '💝'][Math.floor(Math.random() * 6)];  
+            heart.style.position = 'fixed';  
+            heart.style.left = Math.random() * 100 + '%';  
+            heart.style.bottom = '0';  
+            heart.style.fontSize = (Math.random() * 30 + 25) + 'px';  
+            heart.style.opacity = '0.6';  
+            heart.style.animation = 'floatUp 6s ease-out';  
+            heart.style.pointerEvents = 'none';  
+            heart.style.zIndex = '9999';  
+            document.body.appendChild(heart);  
+              
+            setTimeout(() => {  
+                heart.remove();  
+            }, 6000);  
+        }  
+  
+        // Add CSS for floating animation  
+        const style = document.createElement('style');  
+        style.textContent = `  
+            @keyframes floatUp {  
+                0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }  
+                100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }  
+            }  
+        `;  
+        document.head.appendChild(style);  
+  
+        // Create floating hearts every 2.5 seconds  
+        setInterval(createHeart, 2500);  
+  
+        // VALENTINE BUTTONS - Show Arabic message and response  
+        function showResponse() {  
+            // Show Arabic message  
+            document.getElementById('arabicMessage').classList.add('show');  
+              
+            // Show response message  
+            document.getElementById('responseMessage').classList.add('show');  
+              
+            // Smooth scroll to Arabic message  
+            document.getElementById('arabicMessage').scrollIntoView({ behavior: 'smooth', block: 'center' });  
+              
+            // Button click animation  
+            const buttons = document.querySelectorAll('.valentine-btn');  
+            buttons.forEach(btn => {  
+                btn.style.transform = 'scale(0.95)';  
+                setTimeout(() => {  
+                    btn.style.transform = 'scale(1)';  
+                }, 200);  
+            });  
+  
+            // Create celebration hearts  
+            for (let i = 0; i < 15; i++) {  
+                setTimeout(createHeart, i * 100);  
+            }  
+        }  
+  
+        // Add event listeners to both buttons  
+        document.getElementById('yesBtn').addEventListener('click', showResponse);  
+        document.getElementById('yeahBtn').addEventListener('click', showResponse);  
+    </script>  
+</body>  
+</html>  
